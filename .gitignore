@@ -1,0 +1,35 @@
+# Virtual Environment
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Logs
+logs/
+
+# Temporary Files
+*.log
+
+# Model Files
+models/
+
+# Audio Files
+data/input_audio/
+data/output_audio/
+data/temp/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Environment Variables
+.env

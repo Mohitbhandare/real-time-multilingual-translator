@@ -1,0 +1,29 @@
+# Deep Learning
+torch==2.7.1
+torchaudio==2.7.1
+
+# Speech-to-Text
+faster-whisper==1.1.1
+ctranslate2==4.6.0
+
+# Hugging Face
+transformers==4.53.2
+accelerate==1.8.1
+sentencepiece==0.2.0
+huggingface_hub==0.34.1
+
+# IndicTrans2
+IndicTransToolkit==1.1.1
+
+# Audio
+sounddevice==0.5.2
+soundfile==0.13.1
+numpy==2.3.1
+scipy==1.16.0
+
+# UI
+streamlit==1.47.0
+
+# Utilities
+tqdm==4.67.1
+sacremoses==0.1.1
