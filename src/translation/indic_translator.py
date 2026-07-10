@@ -6,6 +6,7 @@ from transformers import (
 )
 
 from IndicTransToolkit.processor import IndicProcessor
+from .language_map import LANGUAGE_MAP
 
 
 class IndicTranslator:
@@ -35,35 +36,38 @@ class IndicTranslator:
     def translate(
         self,
         text,
-        src_lang="mar_Deva",
-        tgt_lang="eng_Latn"
+        source_language,
+        target_language
     ):
+
+        src_lang = LANGUAGE_MAP[source_language]["code"]
+
+        tgt_lang = LANGUAGE_MAP[target_language]["code"]
 
         batch = [text]
 
         batch = self.processor.preprocess_batch(
             batch,
             src_lang=src_lang,
-            tgt_lang=tgt_lang,
+            tgt_lang=tgt_lang
         )
 
         inputs = self.tokenizer(
             batch,
             truncation=True,
-            padding="longest",
+            padding=True,
             return_tensors="pt"
         ).to(self.device)
 
         generated_tokens = self.model.generate(
             **inputs,
-            max_length=256,
+            max_new_tokens=256,
             num_beams=5
         )
 
         outputs = self.tokenizer.batch_decode(
             generated_tokens,
-            skip_special_tokens=True,
-            clean_up_tokenization_spaces=True
+            skip_special_tokens=True
         )
 
         outputs = self.processor.postprocess_batch(
