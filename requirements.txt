@@ -29,3 +29,10 @@ streamlit==1.47.0
 # Utilities
 tqdm==4.67.1
 sacremoses==0.1.1
+
+# OCR
+paddlepaddle
+paddleocr
+opencv-python
+Pillow
+langdetect
